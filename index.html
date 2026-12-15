@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Club Picnic &amp; No-Internet - Survival — Sign-Up</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load expressive Zine & Monospace Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF6EE;
+      --ink: #1E242B;
+      --grass: #3B8754;
+      --sun: #F4C95D;
+      --sky: #A8D5E5;
+      --terracotta: #E06D53;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      /* Subtle tactile paper grain + graph grid */
+      background-image:
+        radial-gradient(rgba(30, 36, 43, 0.09) 1px, transparent 0),
+        linear-gradient(to right, rgba(30, 36, 43, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 36, 43, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Tactile Indie Zine / Poster Card Styling */
+    .zine-card {
+      background-color: #FFFDF9;
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .zine-card-sm {
+      background-color: #FFFDF9;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .zine-card-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    /* Tactile Button Press */
+    .zine-btn {
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+
+    .zine-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .zine-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* Perforated Ticket Divider */
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed var(--ink);
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--bg-paper);
+      border: 2px solid var(--ink);
+      border-radius: 9999px;
+    }
+
+    .ticket-perforation::before {
+      left: -28px;
+      clip-path: inset(0 0 0 8px);
+    }
+
+    .ticket-perforation::after {
+      right: -28px;
+      clip-path: inset(0 8px 0 0);
+    }
+
+    /* Custom Checkbox */
+    .zine-checkbox {
+      appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 2px solid var(--ink);
+      border-radius: 0.3rem;
+      background-color: #FFFDF9;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .zine-checkbox:checked {
+      background-color: var(--grass);
+    }
+
+    .zine-checkbox:checked::before {
+      content: "✓";
+      color: #FFFDF9;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-ticket {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#F4C95D] selection:text-[#1E242B]">
+
+  <!-- Top Club Ticker Strip -->
+  <div class="bg-[#1E242B] text-[#FAF6EE] border-b-2 border-[#1E242B] py-2 px-4 text-xs font-mono-code tracking-wide overflow-x-auto whitespace-nowrap">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-6">
+      <span>// DEPT. RELATED TO COMPUTER SCIENCE • CLUB EVENT POSTER</span>
+      <span class="text-[#F4C95D]">STATUS: ONLINE SIGN-UP OPEN (HTML / CSS / JS)</span>
+    </div>
+  </div>
+
+  <!-- Main Poster Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Hero Poster Header -->
+    <header class="zine-card rounded-3xl p-6 sm:p-10 bg-[#3B8754] text-[#FFFDF9] mb-8 relative overflow-hidden">
+      <!-- Decorative Corner Sticker -->
+      <div class="inline-flex flex-wrap items-center gap-2 mb-5">
+        <span class="bg-[#F4C95D] text-[#1E242B] border-2 border-[#1E242B] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1E242B]">
+          CS Club
+        </span>
+        <span class="bg-[#A8D5E5] text-[#1E242B] border-2 border-[#1E242B] px-3 py-1 rounded-full text-xs font-mono-code font-semibold shadow-[2px_2px_0px_#1E242B]">
+          #NoWifi #NoAI #GrassCoding
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-[#FFFDF9] drop-shadow-[2px_2px_0px_#1E242B] mb-4">
+            Picnic &amp; <span class="underline decoration-[#F4C95D] decoration-4 underline-offset-4">&ldquo;No-Internet - Survival&rdquo;</span> Coding Contest
+          </h1>
+          <p class="text-sm sm:text-base text-[#FAF6EE] leading-relaxed max-w-2xl font-medium">
+            Not just another study meeting on the grass! Enjoy the sun, talk with friends, eat delicious snacks, boost members&rsquo; cohesion, and prove that coding isn&rsquo;t just for indoor rooms.
+          </p>
+        </div>
+
+        <!-- Live Attendance Stamp Box -->
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <div class="bg-[#FAF6EE] text-[#1E242B] border-2 border-[#1E242B] rounded-2xl p-4 shadow-[4px_4px_0px_#1E242B] w-full sm:w-auto min-w-[200px] -rotate-1">
+            <div class="text-[11px] font-mono-code uppercase font-bold text-[#E06D53]">Live Attendance</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="hero-count" class="text-3xl sm:text-4xl font-display font-bold">0</span>
+              <span class="text-xs font-semibold text-slate-600">members joining</span>
+            </div>
+            <div class="mt-2 pt-2 border-t border-dashed border-[#1E242B]/40 text-[11px] font-mono-code">
+              Every individual can sign up!
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Vital Event Details Strip (Event Name, Date & Time, Venue + Interactive Rain Toggle) -->
+    <section aria-labelledby="vital-details-heading" class="mb-10">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 id="vital-details-heading" class="text-sm font-mono-code font-bold uppercase tracking-wider text-[#1E242B]">
+          01 // Vital Event Details
+        </h2>
+        <span class="text-xs font-mono-code text-slate-600">Click venue card to check rain backup</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Event Name -->
+        <div class="zine-card-sm rounded-2xl p-5 bg-[#FFFDF9]">
+          <div class="inline-block bg-[#F4C95D] border border-[#1E242B] px-2.5 py-0.5 rounded-md text-[11px] font-mono-code font-bold uppercase mb-2.5">
+            Event Name
+          </div>
+          <div class="font-display font-bold text-lg text-[#1E242B] leading-snug">
+            Picnic &amp; No-Internet - Survival
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5">
+            A picnic mixed with a small programming contest.
+          </p>
+        </div>
+
+        <!-- Date & Time (Strictly TBD per script) -->
+        <div class="zine-card-sm rounded-2xl p-5 bg-[#FFFDF9]">
+          <div class="inline-block bg-[#A8D5E5] border border-[#1E242B] px-2.5 py-0.5 rounded-md text-[11px] font-mono-code font-bold uppercase mb-2.5">
+            Date &amp; Time
+          </div>
+          <div class="font-display font-bold text-lg text-[#1E242B] leading-snug">
+            To Be Announced (TBD)
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5">
+            Not yet set in the planning notes—stay tuned!
+          </p>
+        </div>
+
+        <!-- Venue + Interactive Rain Backup Switcher -->
+        <div id="venue-card" class="zine-card-sm rounded-2xl p-5 bg-[#FFFDF9] cursor-pointer select-none" role="button" tabindex="0" aria-pressed="false" title="Click to toggle rain backup plan">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span id="venue-badge" class="inline-block bg-[#3B8754] text-white border border-[#1E242B] px-2.5 py-0.5 rounded-md text-[11px] font-mono-code font-bold uppercase">
+              Venue: Sunny Plan
+            </span>
+            <span class="text-[11px] font-mono-code underline font-semibold text-[#E06D53]">
+              What if it rains? &circlearrowright;
+            </span>
+          </div>
+          <div id="venue-title" class="font-display font-bold text-lg text-[#1E242B] leading-snug">
+            Park (On the grass)
+          </div>
+          <p id="venue-desc" class="text-xs text-slate-600 mt-1.5">
+            Outdoor grass lawn—note: no Wi-Fi and no power in the park!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Zine Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column (6 cols): Picnic Checklist & Survival Contest Rules -->
+      <div class="lg:col-span-6 space-y-8">
+
+        <!-- Picnic Gear & Activities (Interactive Zine Checklist) -->
+        <section class="zine-card rounded-3xl p-6 sm:p-7 bg-[#FFFDF9]">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#1E242B]">
+              Picnic Vibe &amp; Gear
+            </h2>
+            <span class="bg-[#F4C95D] border-2 border-[#1E242B] px-2.5 py-0.5 rounded-full text-xs font-mono-code font-bold">
+              Food &amp; Fun
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-700 mb-5 leading-relaxed">
+            As long as the food is delicious, everyone will come! Here is everything planned for our picnic on the grass:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#1E242B]">
+              <div class="font-bold text-sm text-[#1E242B] mb-1">01. Snacks &amp; Drinks</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Delicious snacks and drinks (including treats related to our major).
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#1E242B]">
+              <div class="font-bold text-sm text-[#1E242B] mb-1">02. Picnic Mat</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Brought by our organizer so everyone can sit comfortably on the grass.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#1E242B]">
+              <div class="font-bold text-sm text-[#1E242B] mb-1">03. Bluetooth Speaker</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Brought along for music while we relax, eat, and chat.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#1E242B]">
+              <div class="font-bold text-sm text-[#1E242B] mb-1">04. Board &amp; Card Games</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Board games or card games to play together with friends.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- "No-Internet - Survival" Terminal Zine Block -->
+        <section class="zine-card rounded-3xl p-6 sm:p-7 bg-[#1E242B] text-[#FAF6EE]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#F4C95D]">
+              &ldquo;No-Internet - Survival&rdquo;
+            </h2>
+            <span class="font-mono-code text-xs bg-[#3B8754] text-white border border-[#FAF6EE]/30 px-3 py-1 rounded-full font-semibold">
+              C + VS Code Only
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed">
+            Solve problems together in the open air—even without Wi-Fi or power:
+          </p>
+
+          <!-- Illustrative Battery Survival Meter (Strictly reflecting the script's battery rule) -->
+          <div class="bg-[#28303A] border border-slate-600 rounded-2xl p-4 mb-5">
+            <div class="flex items-center justify-between text-xs font-mono-code mb-2">
+              <span class="text-[#F4C95D]">PARK_POWER_OUTLETS: 0</span>
+              <button type="button" id="simulate-battery-btn" class="text-[#A8D5E5] underline hover:text-white cursor-pointer">
+                Test code efficiency &rarr;
+              </button>
+            </div>
+            <div class="w-full h-4 bg-[#1E242B] rounded-full border border-slate-500 p-0.5 overflow-hidden">
+              <div id="battery-bar" class="h-full bg-[#3B8754] rounded-full transition-all duration-500" style="width: 100%;"></div>
+            </div>
+            <p id="battery-caption" class="text-[11px] font-mono-code text-slate-300 mt-2">
+              Battery 100%: If your laptop runs out of battery, you lose! Write simple code.
+            </p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-[#28303A] border border-slate-600/80">
+              <div class="font-mono-code text-xs text-[#E06D53] font-bold uppercase mb-1">Rule 01 // Pure Brainpower</div>
+              <p class="text-slate-200 text-xs sm:text-sm">
+                <strong>No Wi-Fi, no phone data, and no AI.</strong> Everyone has to use their own brain.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#28303A] border border-slate-600/80">
+              <div class="font-mono-code text-xs text-[#F4C95D] font-bold uppercase mb-1">Rule 02 // Battery Survival</div>
+              <p class="text-slate-200 text-xs sm:text-sm">
+                <strong>No power in the park.</strong> If your laptop runs out of battery, you lose—this makes everyone write simple code.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#28303A] border border-slate-600/80">
+              <div class="font-mono-code text-xs text-[#A8D5E5] font-bold uppercase mb-1">Rule 03 // Fairness Standard</div>
+              <p class="text-slate-200 text-xs sm:text-sm">
+                Only <strong>Visual Studio Code</strong> and the <strong>C programming language</strong> are allowed in order to maintain fairness.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column (6 cols): Interactive Ticket Stub Sign-Up & Live Attendance Roster -->
+      <div class="lg:col-span-6 space-y-8">
+
+        <!-- Sign-Up Ticket Stub Form -->
+        <section class="zine-card rounded-3xl p-6 sm:p-8 bg-[#FFFDF9]">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <span class="text-xs font-mono-code font-bold uppercase text-[#E06D53]">
+                Admit One // Club Member
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-[#1E242B]">
+                Join the Picnic
+              </h2>
+            </div>
+            <div class="bg-[#FAF6EE] border-2 border-[#1E242B] rounded-xl px-3 py-1.5 text-right font-mono-code">
+              <div class="text-[10px] text-slate-500">TICKET NO.</div>
+              <div id="next-ticket-no" class="text-sm font-bold text-[#1E242B]">#001</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-600 mb-6">
+            Every individual who wants to join can sign up below so we know attendance.
+          </p>
+
+          <!-- Inline Message Box (Replaces alert()) -->
+          <div id="message-box" role="alert" class="hidden mb-5 rounded-2xl p-4 text-sm font-semibold border-2 border-[#1E242B]"></div>
+
+          <form id="signup-form" class="space-y-5" novalidate>
+            <!-- Attendee Name / Nickname -->
+            <div>
+              <label for="attendee-name" class="block text-sm font-bold text-[#1E242B] mb-1.5">
+                Your Name / Nickname <span class="text-[#E06D53]">*</span>
+              </label>
+              <input
+                type="text"
+                id="attendee-name"
+                name="attendeeName"
+                required
+                placeholder="e.g., Speaker A / Club Member"
+                class="w-full rounded-xl border-2 border-[#1E242B] bg-[#FAF6EE] px-4 py-3 text-[#1E242B] placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B8754] transition"
+              />
+            </div>
+
+            <!-- Participation Choice -->
+            <div>
+              <label for="attendance-choice" class="block text-sm font-bold text-[#1E242B] mb-1.5">
+                How are you joining? <span class="text-[#E06D53]">*</span>
+              </label>
+              <select
+                id="attendance-choice"
+                name="attendanceChoice"
+                class="w-full rounded-xl border-2 border-[#1E242B] bg-[#FAF6EE] px-4 py-3 text-[#1E242B] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B8754] transition"
+              >
+                <option value="Picnic + No-Internet Survival Contest">Picnic + &ldquo;No-Internet - Survival&rdquo; Contest</option>
+                <option value="Picnic Only (Snacks, Games & Sun)">Picnic Only (Snacks, Games &amp; Sun)</option>
+              </select>
+            </div>
+
+            <!-- Optional Items to Bring (Strictly from script) -->
+            <fieldset>
+              <legend class="block text-sm font-bold text-[#1E242B] mb-2">
+                Bringing anything from our list? <span class="font-normal text-slate-500">(Optional)</span>
+              </legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#1E242B] bg-[#FAF6EE] hover:bg-[#F4C95D]/30 cursor-pointer transition">
+                  <input type="checkbox" name="items" value="Snacks & drinks" class="zine-checkbox" />
+                  <span class="font-medium">Snacks &amp; drinks</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#1E242B] bg-[#FAF6EE] hover:bg-[#F4C95D]/30 cursor-pointer transition">
+                  <input type="checkbox" name="items" value="Board or card games" class="zine-checkbox" />
+                  <span class="font-medium">Board or card games</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#1E242B] bg-[#FAF6EE] hover:bg-[#F4C95D]/30 cursor-pointer transition">
+                  <input type="checkbox" name="items" value="Picnic mat" class="zine-checkbox" />
+                  <span class="font-medium">Picnic mat</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-[#1E242B] bg-[#FAF6EE] hover:bg-[#F4C95D]/30 cursor-pointer transition">
+                  <input type="checkbox" name="items" value="Bluetooth speaker" class="zine-checkbox" />
+                  <span class="font-medium">Bluetooth speaker</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Rules Confirmation -->
+            <div class="p-3.5 rounded-2xl bg-[#A8D5E5]/35 border-2 border-[#1E242B]">
+              <label class="flex items-start gap-3 cursor-pointer text-xs sm:text-sm text-[#1E242B]">
+                <input
+                  type="checkbox"
+                  id="agree-rules"
+                  required
+                  class="zine-checkbox mt-0.5"
+                />
+                <span class="font-medium leading-snug">
+                  I&rsquo;m joining! I understand there is no Wi-Fi, no phone data, no AI, no power in the park, and only VS Code + C language is allowed in the contest.
+                </span>
+              </label>
+            </div>
+
+            <!-- Perforated Ticket Stub Divider -->
+            <div class="ticket-perforation my-4"></div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="zine-btn w-full bg-[#F4C95D] hover:bg-[#f2be3d] text-[#1E242B] font-display font-bold text-base sm:text-lg py-3.5 px-6 rounded-2xl cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>Issue My Attendance Ticket</span>
+              <span>&rarr;</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Live Attendance Roster (Ticket Stubs) -->
+        <section class="zine-card rounded-3xl p-6 sm:p-7 bg-[#FFFDF9]">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-[#1E242B]">
+              Attendance Roster
+            </h3>
+            <span id="roster-badge" class="bg-[#3B8754] text-white border-2 border-[#1E242B] px-3 py-0.5 rounded-full text-xs font-mono-code font-bold">
+              0 ATTENDEES
+            </span>
+          </div>
+
+          <div id="attendee-list" class="space-y-3">
+            <div id="empty-state" class="rounded-2xl border-2 border-dashed border-[#1E242B]/40 bg-[#FAF6EE] p-6 text-center">
+              <p class="text-sm font-semibold text-[#1E242B]">No ticket stubs issued yet.</p>
+              <p class="text-xs text-slate-500 mt-1">Sign up above so we know who is coming!</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Zine Colophon Footer -->
+    <footer class="mt-12 pt-6 border-t-2 border-[#1E242B] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono-code text-slate-700">
+      <span>Department Related to Computer Science • Club Picnic &amp; Coding Contest</span>
+      <span>Built with HTML, CSS &amp; JavaScript</span>
+    </footer>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'cs_club_picnic_attendees_v1';
+
+      // DOM References
+      const form = document.getElementById('signup-form');
+      const nameInput = document.getElementById('attendee-name');
+      const choiceSelect = document.getElementById('attendance-choice');
+      const agreeCheckbox = document.getElementById('agree-rules');
+      const messageBox = document.getElementById('message-box');
+      const attendeeList = document.getElementById('attendee-list');
+      const emptyState = document.getElementById('empty-state');
+      const heroCount = document.getElementById('hero-count');
+      const rosterBadge = document.getElementById('roster-badge');
+      const nextTicketNo = document.getElementById('next-ticket-no');
+
+      // Venue Rain Toggle References
+      const venueCard = document.getElementById('venue-card');
+      const venueBadge = document.getElementById('venue-badge');
+      const venueTitle = document.getElementById('venue-title');
+      const venueDesc = document.getElementById('venue-desc');
+      let isRainMode = false;
+
+      // Battery Survival Visualizer References
+      const simulateBatteryBtn = document.getElementById('simulate-battery-btn');
+      const batteryBar = document.getElementById('battery-bar');
+      const batteryCaption = document.getElementById('battery-caption');
+      let batteryLevel = 100;
+
+      // Load saved attendees from localStorage safely
+      let attendees = [];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            attendees = parsed;
+          }
+        }
+      } catch (e) {
+        attendees = [];
+      }
+
+      function saveAttendees() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(attendees));
+        } catch (e) {
+          // Ignore storage quota errors in restricted frames
+        }
+      }
+
+      // Toggle Sunny Park vs Rain Backup (Department Lounge or Classroom)
+      function toggleVenueMode() {
+        isRainMode = !isRainMode;
+        venueCard.setAttribute('aria-pressed', String(isRainMode));
+
+        if (isRainMode) {
+          venueCard.classList.remove('bg-[#FFFDF9]');
+          venueCard.classList.add('bg-[#A8D5E5]/40');
+          venueBadge.textContent = 'Venue: If It Rains';
+          venueBadge.classList.remove('bg-[#3B8754]', 'text-white');
+          venueBadge.classList.add('bg-[#F4C95D]', 'text-[#1E242B]');
+          venueTitle.textContent = 'Department Lounge or a Classroom';
+          venueDesc.textContent = 'Rain backup plan: move the party indoors to our department lounge or a classroom.';
+        } else {
+          venueCard.classList.remove('bg-[#A8D5E5]/40');
+          venueCard.classList.add('bg-[#FFFDF9]');
+          venueBadge.textContent = 'Venue: Sunny Plan';
+          venueBadge.classList.remove('bg-[#F4C95D]', 'text-[#1E242B]');
+          venueBadge.classList.add('bg-[#3B8754]', 'text-white');
+          venueTitle.textContent = 'Park (On the grass)';
+          venueDesc.textContent = 'Outdoor grass lawn—note: no Wi-Fi and no power in the park!';
+        }
+      }
+
+      venueCard.addEventListener('click', toggleVenueMode);
+      venueCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleVenueMode();
+        }
+      });
+
+      // Illustrative Battery Rule Demo
+      simulateBatteryBtn.addEventListener('click', () => {
+        if (batteryLevel === 100) {
+          batteryLevel = 35;
+          batteryBar.style.width = '35%';
+          batteryBar.classList.remove('bg-[#3B8754]');
+          batteryBar.classList.add('bg-[#F4C95D]');
+          batteryCaption.textContent = 'Battery 35%: Complex code drains battery fast—keep your C code simple!';
+          simulateBatteryBtn.textContent = 'Simulate 0% battery →';
+        } else if (batteryLevel === 35) {
+          batteryLevel = 0;
+          batteryBar.style.width = '0%';
+          batteryBar.classList.remove('bg-[#F4C95D]');
+          batteryBar.classList.add('bg-[#E06D53]');
+          batteryCaption.textContent = 'Battery 0%: Laptop ran out of battery — You lose!';
+          simulateBatteryBtn.textContent = 'Reset battery ↺';
+        } else {
+          batteryLevel = 100;
+          batteryBar.style.width = '100%';
+          batteryBar.classList.remove('bg-[#E06D53]', 'bg-[#F4C95D]');
+          batteryBar.classList.add('bg-[#3B8754]');
+          batteryCaption.textContent = 'Battery 100%: If your laptop runs out of battery, you lose! Write simple code.';
+          simulateBatteryBtn.textContent = 'Test code efficiency →';
+        }
+      });
+
+      // Inline Feedback Message Helper
+      function showMessage(text, isError = false) {
+        messageBox.textContent = text;
+        messageBox.classList.remove('hidden', 'bg-[#E06D53]', 'text-white', 'bg-[#3B8754]');
+        if (isError) {
+          messageBox.classList.add('bg-[#E06D53]', 'text-white');
+        } else {
+          messageBox.classList.add('bg-[#3B8754]', 'text-white');
+        }
+      }
+
+      // Render Ticket Stubs & Counters
+      function renderAttendees() {
+        const count = attendees.length;
+        heroCount.textContent = String(count);
+        rosterBadge.textContent = `${count} ${count === 1 ? 'ATTENDEE' : 'ATTENDEES'}`;
+        nextTicketNo.textContent = `#${String(count + 1).padStart(3, '0')}`;
+
+        Array.from(attendeeList.children).forEach((child) => {
+          if (child.id !== 'empty-state') {
+            child.remove();
+          }
+        });
+
+        if (count === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        attendees.forEach((person, idx) => {
+          const stub = document.createElement('div');
+          stub.className = 'animate-ticket rounded-2xl border-2 border-[#1E242B] bg-[#FAF6EE] p-4 shadow-[3px_3px_0px_#1E242B]';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2';
+
+          const nameWrap = document.createElement('div');
+          nameWrap.className = 'flex items-center gap-2';
+
+          const ticketTag = document.createElement('span');
+          ticketTag.className = 'font-mono-code text-xs font-bold bg-[#F4C95D] border border-[#1E242B] px-2 py-0.5 rounded-md';
+          ticketTag.textContent = `#${String(idx + 1).padStart(3, '0')}`;
+
+          const nameText = document.createElement('span');
+          nameText.className = 'font-display font-bold text-base text-[#1E242B]';
+          nameText.textContent = person.name;
+
+          nameWrap.appendChild(ticketTag);
+          nameWrap.appendChild(nameText);
+
+          const statusPill = document.createElement('span');
+          statusPill.className = 'text-[11px] font-mono-code font-semibold text-[#3B8754] bg-white border border-[#1E242B] px-2.5 py-0.5 rounded-full';
+          statusPill.textContent = 'CONFIRMED';
+
+          topRow.appendChild(nameWrap);
+          topRow.appendChild(statusPill);
+          stub.appendChild(topRow);
+
+          const choiceLine = document.createElement('div');
+          choiceLine.className = 'text-xs font-medium text-slate-700 mt-2';
+          choiceLine.textContent = person.choice;
+          stub.appendChild(choiceLine);
+
+          if (person.items && person.items.length > 0) {
+            const gearLine = document.createElement('div');
+            gearLine.className = 'mt-2 pt-2 border-t border-dashed border-[#1E242B]/30 text-[11px] font-mono-code text-slate-700';
+            gearLine.textContent = `Bringing: ${person.items.join(' • ')}`;
+            stub.appendChild(gearLine);
+          }
+
+          attendeeList.appendChild(stub);
+        });
+      }
+
+      // Form Submission
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        if (!name) {
+          showMessage('Please enter your name or nickname to get your ticket.', true);
+          nameInput.focus();
+          return;
+        }
+
+        if (!agreeCheckbox.checked) {
+          showMessage('Please check the confirmation box so we know you agree to the rules.', true);
+          agreeCheckbox.focus();
+          return;
+        }
+
+        const selectedItems = Array.from(
+          form.querySelectorAll('input[name="items"]:checked')
+        ).map((cb) => cb.value);
+
+        attendees.push({
+          name,
+          choice: choiceSelect.value,
+          items: selectedItems
+        });
+
+        saveAttendees();
+        renderAttendees();
+        showMessage(`Ticket #${String(attendees.length).padStart(3, '0')} issued for ${name}! See you on the grass.`);
+        form.reset();
+      });
+
+      // Initial render
+      renderAttendees();
+    });
+  </script>
+</body>
+</html>
